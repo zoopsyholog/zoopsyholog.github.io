@@ -754,11 +754,18 @@ h1.blog-post-title { margin-top: 0; }
 .btn-block { display: flex; width: 100%; justify-content: center; }
 
 /* Generic WhatsApp/default chat button (non-tg/max) */
+.btn-chat-wa,
 .btn-chat:not(.btn-chat-tg):not(.btn-chat-max) {
   background-color: #25D366;
   border-color: #25D366;
+  color: #fff;
 }
-.btn-chat:not(.btn-chat-tg):not(.btn-chat-max):hover { background-color: #20b859; }
+.btn-chat-wa:hover,
+.btn-chat:not(.btn-chat-tg):not(.btn-chat-max):hover { background-color: #20b859; color: #fff; }
+
+/* Sidebar CTA block */
+.sidebar-cta .sidebar-cta-buttons { display: flex; flex-direction: column; gap: 10px; margin-top: 14px; }
+.sidebar-cta .btn-block { width: 100%; }
 
 /* ===== Hero на главной ===== */
 .hero-chat {

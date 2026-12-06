@@ -1,5 +1,8 @@
 <div class="blog-header">
-	<a class="blog-brand" href="/">{{ site.title }}</a>
-	{% if page.url == '/' %}<h1 class="blog-title">{{ site.title }}</h1>{% else %}<span class="blog-title">{{ site.title }}</span>{% endif %}
+	{% if page.url == '/' %}
+		<h1 class="blog-title">{{ site.title }}</h1>
+	{% else %}
+		<p class="blog-title"><a href="/" style="color:inherit;text-decoration:none;">{{ site.title }}</a></p>
+	{% endif %}
 	<p class="lead blog-description">{{ site.description }}</p>
 </div>

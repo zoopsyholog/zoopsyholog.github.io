@@ -1,0 +1,9 @@
+User-agent: *
+Allow: /
+Disallow: /index.html
+Disallow: /search.html
+Disallow: /tag.html
+Disallow: /tag
+Disallow: /color_key.html
+
+Sitemap: https://zoopsyholog.github.io/sitemap.xml

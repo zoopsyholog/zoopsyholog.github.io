@@ -1,0 +1,26 @@
+---
+title: Зоопсихолог онлайн
+author: Юлия Иванова
+timezone: Europe/Moscow
+collections:
+  posts:
+    title: Posts
+    output: true
+  uploads:
+    title: Uploads
+    output: true
+description: Помощь зоопсихолога по поведению кошек. Консультации онлайн, разбор причин и понятный план действий.
+baseurl: ''
+url: https://zoopsyholog.github.io
+permalink: /:title
+markdown: kramdown
+plugins:
+- jekyll-paginate
+- jekyll-sitemap
+- jekyll-feed
+paginate: 7
+github_repo: zoopsyholog/zoopsyholog.github.io
+exclude:
+- Gemfile
+- Gemfile.lock
+future: false

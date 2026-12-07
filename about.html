@@ -27,4 +27,45 @@ permalink: /about.html
 	<div class="video-wrapper">
 		<iframe src="https://dzen.ru/embed/vm_FxZJfXSTE?from_block=partner&from=zen&mute=0&autoplay=0&tv=0" title="Видео — зоопсихолог Юлия Иванова" allow="autoplay; fullscreen; accelerometer; gyroscope; picture-in-picture; encrypted-media" data-testid="embed-iframe" frameborder="0" scrolling="no" allowfullscreen loading="lazy"></iframe>
 	</div>
+
+	<h2>Сертификаты и книга</h2>
+	<div class="cert-list">
+		<div class="cert-item" onclick="openCertLightbox(0)">
+			<img src="/assets/img/cert-felinolog.jpg" alt="Сертификат фелинолога Юлии" loading="lazy">
+			<span class="cert-label">Сертификат фелинолога</span>
+		</div>
+		<div class="cert-item" onclick="openCertLightbox(1)">
+			<img src="/assets/img/cert-cattery.jpg" alt="Регистрация питомника Snow Dance" loading="lazy">
+			<span class="cert-label">Сертификат питомника</span>
+		</div>
+		<div class="cert-item" onclick="openCertLightbox(2)">
+			<img src="/assets/img/book.jpg" alt="Книга «Котоведение»" loading="lazy">
+			<span class="cert-label">Книга «Котоведение»</span>
+		</div>
+	</div>
+	<div id="cert-lightbox" class="cert-lightbox" onclick="closeCertLightbox(event)">
+		<span class="cert-lightbox-close" onclick="closeCertLightbox(event)">&times;</span>
+		<img id="cert-lightbox-img" src="" alt="">
+	</div>
 </section>
+
+<script>
+(function(){
+  var certImages = ['/assets/img/cert-felinolog.jpg','/assets/img/cert-cattery.jpg','/assets/img/book.jpg'];
+  window.openCertLightbox = function(i){
+    var lb = document.getElementById('cert-lightbox');
+    var img = document.getElementById('cert-lightbox-img');
+    img.src = certImages[i];
+    lb.style.display = 'flex';
+  };
+  window.closeCertLightbox = function(e){
+    if(e.target.id === 'cert-lightbox' || e.target.classList.contains('cert-lightbox-close')){
+      document.getElementById('cert-lightbox').style.display='none';
+      document.getElementById('cert-lightbox-img').src='';
+    }
+  };
+  document.addEventListener('keydown', function(e){
+    if(e.key==='Escape'){ var lb=document.getElementById('cert-lightbox'); if(lb) lb.style.display='none'; }
+  });
+})();
+</script>

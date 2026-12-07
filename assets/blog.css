@@ -145,7 +145,7 @@ ul, ol { color: var(--color-text-light); }
   padding: 14px 28px;
   font-size: 1rem;
   line-height: 1.2;
-  border-radius: 10px;
+  border-radius: 6px;
   text-decoration: none;
   border: 2px solid transparent;
   transition: background .2s, transform .15s, color .2s, border-color .2s, box-shadow .2s;
@@ -257,7 +257,7 @@ ul, ol { color: var(--color-text-light); }
   font-weight: 600;
   color: #f7efe8;
   text-decoration: none;
-  border-radius: 10px;
+  border-radius: 6px;
   transition: background .2s, color .2s;
 }
 .blog-nav-item:hover {
@@ -296,7 +296,7 @@ ul, ol { color: var(--color-text-light); }
   display: none;
   padding: 8px 12px;
   border: 1px solid rgba(255,255,255,0.35);
-  border-radius: 10px;
+  border-radius: 6px;
   background: transparent;
   cursor: pointer;
 }
@@ -645,7 +645,7 @@ nav.soc li { display: inline-block; margin: 0 8px; }
 .comment-form button[type="submit"] {
   display: block; margin-top: 14px; padding: 14px 28px;
   background: var(--color-accent); color: #2d2d2d; border: none;
-  border-radius: 10px; cursor: pointer; font-size: 1rem; font-weight: 700;
+  border-radius: 6px; cursor: pointer; font-size: 1rem; font-weight: 700;
   transition: background .15s, transform .15s;
   box-shadow: var(--shadow-sm);
 }

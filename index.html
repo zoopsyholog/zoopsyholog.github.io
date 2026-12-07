@@ -16,85 +16,45 @@ description: Онлайн консультации зоопсихолога по
 	</div>
 </div>
 
-<section class="post-card" id="about">
-	<h2>О специалисте</h2>
-	<div class="row" style="display:flex;gap:20px;flex-wrap:wrap;align-items:flex-start;">
-		<div style="flex:0 0 220px;max-width:220px;">
-			<img src="/img/about.jpg" alt="Зоопсихолог Юлия Иванова" style="width:100%;border-radius:8px;">
+<section class="posts-list">
+	{% if paginator %}
+		{% assign posts = paginator.posts %}
+	{% else %}
+		{% assign posts = site.posts %}
+	{% endif %}
+	{% for post in posts %}
+	<article class="post-card">
+		{% if post.image %}
+		<a href="{{ post.url | relative_url }}" class="post-card-image-link">
+			<img src="{{ post.image }}" alt="{{ post.title | escape }}" class="post-card-image" loading="lazy">
+		</a>
+		{% endif %}
+		{% if post.categories %}
+		<div class="post-card-cats">
+			{% for cat in post.categories limit:1 %}
+				<span class="post-card-cat">{{ cat }}</span>
+			{% endfor %}
 		</div>
-		<div style="flex:1 1 280px;">
-			<p><strong>Юлия Иванова</strong>, зоопсихолог и фелинолог. Помогаю владельцам кошек находить причину сложного поведения и возвращать спокойствие в дом.</p>
-			<ul>
-				<li>Сертифицированный фелинолог.</li>
-				<li>Основатель питомника шотландских кошек <em>Snow Dance</em>.</li>
-				<li>Проходила обучение по зоопсихологии у Джексона Гэлакси.</li>
-				<li>Автор книги «Котоведение. Причины поведения кошек и коррекция».</li>
-				<li>Давала комментарий для телеканала РЕН ТВ.</li>
-			</ul>
-			<p>На консультации я смотрю не только на сам симптом, но и на среду, режим, здоровье и опыт животного. Так решение получается не случайным, а рабочим.</p>
+		{% endif %}
+		<h2><a href="{{ post.url | relative_url }}">{{ post.title }}</a></h2>
+		{% if post.description %}
+		<p class="post-card-excerpt">{{ post.description }}</p>
+		{% else %}
+		<p class="post-card-excerpt">{{ post.excerpt | strip_html | truncate: 180 }}</p>
+		{% endif %}
+		<div class="post-card-footer">
+			<span class="post-card-meta">{{ post.date | date: "%d.%m.%Y" }}</span>
+			{% if post.tags %}
+			<div class="post-card-tags">
+				{% for tag in post.tags limit:3 %}
+					<a class="badge" href="/tag.html#{{ tag | slugify }}">#{{ tag }}</a>
+				{% endfor %}
+			</div>
+			{% endif %}
+			<a class="read-more" href="{{ post.url | relative_url }}">Читать →</a>
 		</div>
-	</div>
+	</article>
+	{% endfor %}
 </section>
 
-<section class="post-card" id="services">
-	<h2>С какими проблемами помогаю</h2>
-	<div class="post-card-excerpt">
-		<h3>Туалет мимо лотка</h3>
-		<p>Когда кошка выбирает кровать, ковёр или угол вместо лотка, причина может быть в здоровье, запахах, расположении лотка или тревоге. Ищем источник проблемы и меняем ситуацию шаг за шагом.</p>
-	</div>
-	<div class="post-card-excerpt">
-		<h3>Агрессия и нападения</h3>
-		<p>Шипение, броски, укусы и царапины редко появляются без повода. Разбираем триггеры, учимся читать сигналы кошки и выстраиваем безопасное взаимодействие.</p>
-	</div>
-	<div class="post-card-excerpt">
-		<h3>Порча мебели и стен</h3>
-		<p>Когтеточка не конкурирует с диваном сама по себе. Подбираем правильные места для заточки когтей, игру и настройку пространства, чтобы дому было безопасно.</p>
-	</div>
-	<div class="post-card-excerpt">
-		<h3>Конфликт между кошками</h3>
-		<p>Если питомцы дерутся или один прячется от другого, важно не торопить знакомство. Помогу выстроить постепенное сближение и снизить напряжение.</p>
-	</div>
-	<div class="post-card-excerpt">
-		<h3>Тревога и стресс</h3>
-		<p>Переезд, новый член семьи, ремонт или появление котёнка могут выбить кошку из равновесия. Подскажем, как сделать адаптацию мягкой.</p>
-	</div>
-</section>
-
-<section class="post-card">
-	<h2>Как проходит консультация</h2>
-	<ol>
-		<li><strong>Вы описываете ситуацию.</strong> Рассказываете, что происходит, когда это началось и как живёт кошка.</li>
-		<li><strong>Созвон по видео.</strong> Я вижу обстановку, задаю уточняющие вопросы и оцениваю детали, которые легко упустить.</li>
-		<li><strong>План действий.</strong> Вы получаете понятные шаги под вашу ситуацию: что менять в доме, в уходе и в общении.</li>
-		<li><strong>Сопровождение.</strong> Консультация стоит 3000 ₽. Эта сумма включает поддержку до устойчивого результата.</li>
-	</ol>
-	<p>Работаю онлайн, поэтому можно обратиться из любого города.</p>
-</section>
-
-<section class="post-card" id="price">
-	<h2>Стоимость</h2>
-	<p><strong>3000 ₽</strong> за консультацию с ведением до решения проблемы.</p>
-	<p>Оплата один раз. Повторные вопросы по ситуации входят в сопровождение.</p>
-	<a class="btn btn-primary" href="/contacts.html">Записаться на консультацию</a>
-</section>
-
-<section class="post-card" id="faq">
-	<h2>Частые вопросы</h2>
-	<h3>Можно ли решить проблему онлайн?</h3>
-	<p>Да. По видеосвязи видно пространство, поведение кошки и важные мелочи. Этого достаточно, чтобы собрать точную картину и дать план.</p>
-	<h3>Сколько времени занимает работа?</h3>
-	<p>Зависит от причины и давности проблемы. Где-то хватает одной встречи и корректировок, а где-то нужен период наблюдения. Я остаюсь на связи до результата.</p>
-	<h3>Что нужно подготовить к консультации?</h3>
-	<p>Коротко опишите проблему, возраст кошки, историю здоровья и покажите на созвоне лоток, места отдыха, кормления и игры.</p>
-</section>
-
-<section class="post-card" id="contacts">
-	<h2>Контакты</h2>
-	<p>Телефон: +7 (919) 609-64-04 (Юлия)</p>
-	<p>Напишите удобным способом:</p>
-	<p>
-		<a class="btn btn-chat btn-chat-tg" href="https://t.me/juliawarriorspirit" target="_blank" rel="nofollow noopener"><i class="fab fa-telegram" aria-hidden="true"></i> Telegram</a>
-		<a class="btn btn-chat btn-chat-max" href="https://max.ru/u/f9LHodD0cOIGLdO480I6KvIM7lJmiUyTMsAxy1zFmZra0GYT1HnjktI6Yz0" target="_blank" rel="nofollow noopener"><i class="fas fa-comments" aria-hidden="true"></i> Max</a>
-		<a class="btn btn-chat btn-chat-wa" href="https://wa.me/79196096404?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5%2C%20%D0%BD%D1%83%D0%B6%D0%BD%D0%B0%20%D0%BA%D0%BE%D0%BD%D1%81%D1%83%D0%BB%D1%8C%D1%82%D0%B0%D1%86%D0%B8%D1%8F%20%D0%B7%D0%BE%D0%BE%D0%BF%D1%81%D0%B8%D1%85%D0%BE%D0%BB%D0%BE%D0%B3%D0%B0" target="_blank" rel="nofollow noopener"><i class="fab fa-whatsapp" aria-hidden="true"></i> WhatsApp</a>
-	</p>
-</section>
+{% include pagination.html %}

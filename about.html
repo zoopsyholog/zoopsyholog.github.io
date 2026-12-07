@@ -272,11 +272,22 @@ hide_cta: true
   if (track) {
     var idx = 0;
     var total = track.children.length;
+    var timer = null;
     function show(i){ idx = (i + total) % total; track.style.transform = 'translateX(-' + (idx * 100) + '%)'; }
+    function start(){ stop(); timer = setInterval(function(){ show(idx+1); }, 4000); }
+    function stop(){ if (timer) { clearInterval(timer); timer = null; } }
     var prev = document.getElementById('rev-prev');
     var next = document.getElementById('rev-next');
-    if (prev) prev.addEventListener('click', function(){ show(idx-1); });
-    if (next) next.addEventListener('click', function(){ show(idx+1); });
+    if (prev) prev.addEventListener('click', function(){ show(idx-1); start(); });
+    if (next) next.addEventListener('click', function(){ show(idx+1); start(); });
+    var slider = document.getElementById('reviews-slider');
+    if (slider) {
+      slider.addEventListener('mouseenter', stop);
+      slider.addEventListener('mouseleave', start);
+      slider.addEventListener('touchstart', stop, {passive:true});
+      slider.addEventListener('touchend', start, {passive:true});
+    }
+    start();
   }
 })();
 </script>

@@ -2,9 +2,14 @@
 layout: default
 ---
 
-<div class="blog-post">
-    <h1 class="blog-post-title">{% if page.header %}{{ page.header | escape }}{% else %}{{ page.title | escape }}{% endif %}</h1>
-    <p class="blog-post-meta"><time datetime="{{ page.date | date_to_xmlschema }}">{{ page.date|date:"%d.%m.%Y" }}</time> · {% assign words = content | number_of_words %}{% assign reading_time = words | divided_by: 200 %}{% if reading_time < 1 %}~1 минута{% else %}~{{ reading_time }} минут{% endif %} чтения</p>
+<article class="blog-post" itemscope itemtype="https://schema.org/BlogPosting">
+    <h1 class="blog-post-title" itemprop="headline">{% if page.header %}{{ page.header | escape }}{% else %}{{ page.title | escape }}{% endif %}</h1>
+    <p class="blog-post-meta">
+      <time datetime="{{ page.date | date_to_xmlschema }}" itemprop="datePublished">{{ page.date|date:"%d.%m.%Y" }}</time>
+      {% if page.last_modified_at %} · обновлено <time datetime="{{ page.last_modified_at | date_to_xmlschema }}" itemprop="dateModified">{{ page.last_modified_at | date:"%d.%m.%Y" }}</time>{% endif %}
+      · {% assign words = content | number_of_words %}{% assign reading_time = words | divided_by: 200 %}{% if reading_time < 1 %}~1 минута{% else %}~{{ reading_time }} мин{% endif %} чтения
+      · <span itemprop="author" itemscope itemtype="https://schema.org/Person"><a href="/about.html" itemprop="url"><span itemprop="name">{{ site.author }}</span></a></span>
+    </p>
     {% if page.tags %}
     <div class="post-tags">
         {% for tag in page.tags %}
@@ -12,8 +17,20 @@ layout: default
         {% endfor %}
     </div>
     {% endif %}
+
+    <div class="post-content" itemprop="articleBody">
     {{ content }}
-	<br>
+    </div>
+
+    <div class="author-box" aria-label="Об авторе">
+      <img class="author-box-photo" src="/img/about.jpg" alt="Зоопсихолог Юлия Иванова" loading="lazy" width="96" height="96">
+      <div class="author-box-text">
+        <p class="author-box-name">Автор: Юлия Иванова</p>
+        <p class="author-box-role">Зоопсихолог, фелинолог. Помогаю разобраться с поведением кошек: агрессия, лоток, метки, стресс, конфликты. Консультации онлайн.</p>
+        <p class="author-box-links"><a href="/about.html">Об авторе и сертификатах</a> · <a href="/about.html#contacts">Записаться на консультацию</a></p>
+      </div>
+    </div>
+
     <hr>
 	{% include similar-posts.html %}
-</div>
+</article>

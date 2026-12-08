@@ -1,6 +1,5 @@
 User-agent: *
 Allow: /
-Disallow: /index.html
 Disallow: /search.html
 Disallow: /tag.html
 Disallow: /tag

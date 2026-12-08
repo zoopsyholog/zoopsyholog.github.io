@@ -31,10 +31,6 @@
 	<link rel="alternate" type="application/rss+xml" title="{{ site.title }}" href="{{ site.url }}/feed.xml">
 	{% if page.noindex %}<meta name="robots" content="noindex, follow">{% endif %}
 
-	{% if page.noindex %}
-	<meta name="robots" content="noindex, follow">
-	{% endif %}
-
 	{% if page.layout == 'post' %}
 	<script type="application/ld+json">
 	{
@@ -52,8 +48,8 @@
 	  "keywords": {{ page.tags | jsonify }},
 	  "wordCount": {{ page.content | number_of_words }},
 	  "isAccessibleForFree": true,
-	  "author": { "@type": "Person", "name": "{{ site.author | default: site.title }}" },
-	  "publisher": { "@type": "Organization", "name": "{{ site.title }}", "logo": { "@type": "ImageObject", "url": "{{ site.url }}/img/about.jpg" } }
+	  "author": { "@type": "Person", "name": {{ site.author | default: site.title | jsonify }}, "url": "{{ site.url }}/about.html" },
+	  "publisher": { "@type": "Organization", "name": {{ site.title | jsonify }}, "logo": { "@type": "ImageObject", "url": "{{ site.url }}/img/about.jpg" }, "url": "{{ site.url }}/" }
 	}
 	</script>
 	<script type="application/ld+json">
@@ -71,15 +67,64 @@
 	{
 	  "@context": "https://schema.org",
 	  "@type": "WebSite",
-	  "name": "{{ site.title }}",
-	  "url": "{{ site.url }}",
+	  "name": {{ site.title | jsonify }},
+	  "url": "{{ site.url }}/",
 	  "description": {{ site.description | jsonify }},
 	  "inLanguage": "ru",
 	  "potentialAction": {
 	    "@type": "SearchAction",
-	    "target": { "@type": "EntryPoint", "urlTemplate": "{{ site.url }}/search?q={search_term_string}" },
+	    "target": { "@type": "EntryPoint", "urlTemplate": "{{ site.url }}/search.html?q={search_term_string}" },
 	    "query-input": "required name=search_term_string"
 	  }
+	}
+	</script>
+	{% endif %}
+	{% if page.url == '/about.html' %}
+	<script type="application/ld+json">
+	{
+	  "@context": "https://schema.org",
+	  "@type": "ProfessionalService",
+	  "name": "Зоопсихолог Юлия Иванова",
+	  "url": "{{ site.url }}/about.html",
+	  "image": "{{ site.url }}/img/about.jpg",
+	  "description": {{ page.description | jsonify }},
+	  "areaServed": "RU",
+	  "availableLanguage": ["ru"],
+	  "serviceType": "Консультация зоопсихолога по поведению кошек онлайн",
+	  "provider": {
+	    "@type": "Person",
+	    "name": "Юлия Иванова",
+	    "jobTitle": "Зоопсихолог, фелинолог",
+	    "url": "{{ site.url }}/about.html",
+	    "image": "{{ site.url }}/img/about.jpg",
+	    "telephone": "+7-919-609-64-04",
+	    "sameAs": [
+	      "https://t.me/juliawarriorspirit",
+	      "https://vk.com/snowdancecattery",
+	      "https://snowdance.ru"
+	    ]
+	  },
+	  "offers": {
+	    "@type": "Offer",
+	    "price": "3000",
+	    "priceCurrency": "RUB",
+	    "description": "Онлайн-консультация с сопровождением до устойчивого улучшения",
+	    "url": "{{ site.url }}/about.html#price"
+	  }
+	}
+	</script>
+	<script type="application/ld+json">
+	{
+	  "@context": "https://schema.org",
+	  "@type": "FAQPage",
+	  "mainEntity": [
+	    {"@type":"Question","name":"Можно ли решить проблему онлайн?","acceptedAnswer":{"@type":"Answer","text":"Да. Большинство проблем поведения связано со средой, режимом и взаимодействием с хозяином, а это отлично видно по видео и описанию. Кошке не нужен стресс от поездки, а я могу наблюдать её поведение в привычной обстановке."}},
+	    {"@type":"Question","name":"Сколько времени занимает решение?","acceptedAnswer":{"@type":"Answer","text":"Первые улучшения обычно заметны в течение 1–2 недель. Устойчивый результат зависит от ситуации: простые случаи решаются за пару недель, сложные (агрессия между кошками, многолетние метки) - за 1–2 месяца."}},
+	    {"@type":"Question","name":"А если не поможет?","acceptedAnswer":{"@type":"Answer","text":"Я остаюсь на связи, пока проблема не решится. Если план не даёт результата, мы разбираем почему и меняем подход. У меня нет нерешаемых ситуаций - главное следовать рекомендациям."}},
+	    {"@type":"Question","name":"Это точно не медицинская проблема?","acceptedAnswer":{"@type":"Answer","text":"Это первое, что мы выясняем. Если по описанию есть подозрение на здоровье (боль, цистит, гормональный сбой), я сразу направлю к ветеринару. Коррекция поведения работает, когда медицинская причина исключена или пролечена."}},
+	    {"@type":"Question","name":"Вы работаете только с кошками?","acceptedAnswer":{"@type":"Answer","text":"Да, я специализируюсь именно на кошках - их поведение, этология и психология сильно отличаются от собак. Узкая специализация даёт более точные рекомендации."}},
+	    {"@type":"Question","name":"Как проходит оплата?","acceptedAnswer":{"@type":"Answer","text":"Оплата переводом по номеру телефона после согласования деталей. После оплаты высылаю чек. Условия и возврат описаны в оферте."}}
+	  ]
 	}
 	</script>
 	{% endif %}

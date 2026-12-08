@@ -45,8 +45,11 @@ hide_cta: true
 		</div>
 	</div>
 
-	<div class="video-wrapper">
-		<iframe src="https://dzen.ru/embed/vm_FxZJfXSTE?from_block=partner&from=zen&mute=0&autoplay=0&tv=0" title="Видео - зоопсихолог Юлия Иванова" allow="autoplay; fullscreen; accelerometer; gyroscope; picture-in-picture; encrypted-media" data-testid="embed-iframe" frameborder="0" scrolling="no" allowfullscreen loading="lazy"></iframe>
+	<div class="video-wrapper video-facade" id="dzen-video" data-src="https://dzen.ru/embed/vm_FxZJfXSTE?from_block=partner&from=zen&mute=0&autoplay=1&tv=0">
+		<button class="video-facade-btn" type="button" aria-label="Смотреть видео о зоопсихологе Юлии Ивановой">
+			<span class="video-facade-play" aria-hidden="true">▶</span>
+			<span class="video-facade-text">Смотреть видео</span>
+		</button>
 	</div>
 
 	<h2 id="certs">Сертификаты и книга</h2>
@@ -325,6 +328,26 @@ hide_cta: true
   document.addEventListener('keydown', function(e){
     if(e.key==='Escape'){ var lb=document.getElementById('cert-lightbox'); if(lb) lb.style.display='none'; }
   });
+
+  // video facade
+  var vf = document.getElementById('dzen-video');
+  if (vf) {
+    var vb = vf.querySelector('.video-facade-btn');
+    if (vb) vb.addEventListener('click', function(){
+      var src = vf.getAttribute('data-src');
+      if (!src) return;
+      var iframe = document.createElement('iframe');
+      iframe.src = src;
+      iframe.title = 'Видео - зоопсихолог Юлия Иванова';
+      iframe.setAttribute('allow','autoplay; fullscreen; accelerometer; gyroscope; picture-in-picture; encrypted-media');
+      iframe.setAttribute('frameborder','0');
+      iframe.setAttribute('scrolling','no');
+      iframe.setAttribute('allowfullscreen','');
+      vf.innerHTML = '';
+      vf.classList.remove('video-facade');
+      vf.appendChild(iframe);
+    });
+  }
 
   // reviews slider
   var track = document.getElementById('reviews-track');

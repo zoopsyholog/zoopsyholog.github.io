@@ -952,3 +952,6 @@ blockquote { margin: 0 0 20px; padding: 14px 18px; border-left: 4px solid var(--
 .hero-micro{ text-align:center; }
 .hero-chat-buttons{ justify-content:center; }
 #contacts.post-card{ text-align:center; }
+/* CTA chat centered */
+.cta-chat{ text-align:center; }
+.cta-chat .cta-chat-buttons{ display:flex; flex-wrap:wrap; gap:10px; justify-content:center; }

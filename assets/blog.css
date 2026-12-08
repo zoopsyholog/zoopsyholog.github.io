@@ -932,7 +932,7 @@ blockquote { margin: 0 0 20px; padding: 14px 18px; border-left: 4px solid var(--
 .step-body{flex:1;min-width:0;}
 .step-card h3{margin:0 0 8px;font-size:1.05rem;color:var(--color-heading);}
 .step-card p{margin:0;font-size:.96rem;color:var(--color-text);}
-.highlight-box{background:#fff3dd;border:1px solid #f2d39a;border-left:6px solid var(--accent);border-radius:12px;padding:18px;margin-top:20px;}
+.highlight-box{background:#fffaf2;border:1px solid #efe3cf;border-left:5px solid #f5b45a;border-radius:14px;padding:18px;margin-top:20px;box-shadow:var(--shadow-sm);}
 .highlight-box h3{margin:0 0 8px;color:var(--color-accent-text);}
 .highlight-box p{margin:0 0 8px;}
 .highlight-box p:last-child{margin-bottom:0;}

@@ -975,8 +975,8 @@ blockquote { margin: 0 0 20px; padding: 14px 18px; border-left: 4px solid var(--
 .post-content .short-answer p:last-child{margin-bottom:0;}
 @media (max-width:640px){.author-box{flex-direction:column;}.author-box-photo{width:72px;height:72px;}}
 /* Video facade */
-.video-facade{display:flex;align-items:center;justify-content:center;background:linear-gradient(180deg,#fff2e5 0%,#f7eadb 100%);}
-.video-facade-btn{appearance:none;border:0;background:transparent;color:var(--color-heading);font:inherit;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:10px;padding:24px;}
+.video-facade{background:linear-gradient(180deg,#fff2e5 0%,#f7eadb 100%);}
+.video-facade-btn{position:absolute;inset:0;width:100%;height:100%;appearance:none;border:0;background:transparent;color:var(--color-heading);font:inherit;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;padding:24px;}
 .video-facade-play{width:72px;height:72px;border-radius:50%;background:#f5b45a;color:#3a2a1f;display:flex;align-items:center;justify-content:center;font-size:28px;line-height:1;box-shadow:var(--shadow-sm);}
 .video-facade-text{font-weight:700;}
 .video-facade-btn:hover .video-facade-play{transform:scale(1.04);}

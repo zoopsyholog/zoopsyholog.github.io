@@ -565,7 +565,7 @@ pre code { background: none; padding: 0; color: inherit; }
 /* Back to top */
 .back-to-top {
   position: fixed;
-  bottom: 32px;
+  bottom: 48px;
   right: 24px;
   width: 46px;
   height: 46px;
@@ -806,12 +806,12 @@ h1.blog-post-title { margin-top: 0; }
 }
 .mobile-chat-bar .btn-chat {
   flex: 1; justify-content: center;
-  padding: 12px 14px; font-size: .95rem; box-shadow: none;
+  padding: 12px 8px; font-size: .9rem; box-shadow: none; min-width: 0;
 }
 @media (max-width: 768px) {
   .mobile-chat-bar { display: flex; }
   body { padding-bottom: 72px; }
-  .back-to-top { bottom: 104px; }
+  .back-to-top { bottom: 124px; }
   .cta-chat-buttons { flex-direction: column; }
   .cta-chat-buttons .btn-chat { justify-content: center; }
   .hero-chat { flex-direction: column; align-items: stretch; padding: 24px 20px; }

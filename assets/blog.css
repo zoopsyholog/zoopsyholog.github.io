@@ -565,7 +565,7 @@ pre code { background: none; padding: 0; color: inherit; }
 /* Back to top */
 .back-to-top {
   position: fixed;
-  bottom: 24px;
+  bottom: 32px;
   right: 24px;
   width: 46px;
   height: 46px;
@@ -811,7 +811,7 @@ h1.blog-post-title { margin-top: 0; }
 @media (max-width: 768px) {
   .mobile-chat-bar { display: flex; }
   body { padding-bottom: 72px; }
-  .back-to-top { bottom: 86px; }
+  .back-to-top { bottom: 104px; }
   .cta-chat-buttons { flex-direction: column; }
   .cta-chat-buttons .btn-chat { justify-content: center; }
   .hero-chat { flex-direction: column; align-items: stretch; padding: 24px 20px; }

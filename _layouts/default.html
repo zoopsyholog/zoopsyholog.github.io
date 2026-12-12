@@ -35,13 +35,44 @@
 	<script>
 	(function() {
 		var btn = document.getElementById('backToTop');
-		if (!btn) return;
+		var nav = document.querySelector('.blog-nav-wrapper');
+		var bar = document.querySelector('.mobile-chat-bar');
+		var navCollapse = document.getElementById('blogNavbar');
+		var lastY = window.scrollY || 0;
+		var ticking = false;
+
+		function onScroll() {
+			var y = window.scrollY || 0;
+			var delta = y - lastY;
+			var menuOpen = navCollapse && navCollapse.classList.contains('show');
+
+			if (btn) btn.classList.toggle('visible', y > 400);
+
+			if (Math.abs(delta) > 8) {
+				var scrollingDown = delta > 0 && y > 120;
+				if (nav) nav.classList.toggle('nav-hidden', scrollingDown && !menuOpen);
+				if (bar) bar.classList.toggle('bar-hidden', scrollingDown);
+				lastY = y;
+			} else if (y <= 80) {
+				if (nav) nav.classList.remove('nav-hidden');
+				if (bar) bar.classList.remove('bar-hidden');
+				lastY = y;
+			}
+			ticking = false;
+		}
+
 		window.addEventListener('scroll', function() {
-			btn.classList.toggle('visible', window.scrollY > 400);
-		});
-		btn.addEventListener('click', function() {
-			window.scrollTo({ top: 0, behavior: 'smooth' });
-		});
+			if (!ticking) {
+				window.requestAnimationFrame(onScroll);
+				ticking = true;
+			}
+		}, { passive: true });
+
+		if (btn) {
+			btn.addEventListener('click', function() {
+				window.scrollTo({ top: 0, behavior: 'smooth' });
+			});
+		}
 	})();
 	</script>
 

@@ -820,7 +820,8 @@ h1.blog-post-title { margin-top: 0; }
 }
 @media (max-width: 768px) {
   .mobile-chat-bar { display: flex; }
-  body { padding-bottom: 72px; }
+  body { padding-bottom: 0; }
+  .blog-footer { padding-bottom: 96px; }
   .back-to-top { bottom: 124px; }
   .cta-chat-buttons { flex-direction: column; }
   .cta-chat-buttons .btn-chat { justify-content: center; }

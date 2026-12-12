@@ -567,6 +567,16 @@ pre code { background: none; padding: 0; color: inherit; }
 }
 .pagination-ellipsis { cursor: default; color: #8a7a6d; background: transparent; border-color: transparent; }
 
+@media (max-width: 768px) {
+  .pagination > * { order: 2; }
+  .pagination > *:first-child,
+  .pagination > *:last-child {
+    order: 1;
+    flex: 1 1 calc(50% - 6px);
+    text-align: center;
+  }
+}
+
 /* Back to top */
 .back-to-top {
   position: fixed;

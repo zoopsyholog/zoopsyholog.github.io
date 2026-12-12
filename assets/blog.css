@@ -519,6 +519,7 @@ pre code { background: none; padding: 0; color: inherit; }
   .sidebar-module { margin: 0 0 18px; }
   .blog-sidebar-left { display: none; }
   .blog-sidebar, .blog-sidebar-left { position: static; padding-top: 0; }
+  .sidebar-cta { display: none; }
 }
 
 /* Tags */

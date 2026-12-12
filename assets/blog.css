@@ -967,9 +967,13 @@ blockquote { margin: 0 0 20px; padding: 14px 18px; border-left: 4px solid var(--
 .post-content h3{margin-top:1.2em;}
 .post-content ul,.post-content ol{margin:0 0 1em 1.2em;}
 .post-content li{margin-bottom:.35em;}
-.post-content table{width:100%;border-collapse:collapse;margin:16px 0;font-size:.95rem;}
-.post-content th,.post-content td{border:1px solid #eadfce;padding:10px 12px;vertical-align:top;text-align:left;}
+.post-content table{width:100%;border-collapse:collapse;margin:16px 0;font-size:.95rem;display:block;overflow-x:auto;-webkit-overflow-scrolling:touch;max-width:100%;}
+.post-content th,.post-content td{border:1px solid #eadfce;padding:10px 12px;vertical-align:top;text-align:left;overflow-wrap:break-word;}
 .post-content th{background:#fff7ef;color:var(--color-heading);}
+@media (max-width:640px){
+  .post-content table{font-size:.9rem;}
+  .post-content th,.post-content td{padding:8px 10px;min-width:120px;}
+}
 .post-content blockquote{margin:16px 0;padding:14px 16px;background:#fffaf2;border-left:4px solid #f5b45a;border-radius:8px;color:var(--color-text);}
 .post-content .short-answer{background:#fff7ef;border:1px solid #f2dcc6;border-radius:12px;padding:16px 18px;margin:0 0 20px;}
 .post-content .short-answer p:last-child{margin-bottom:0;}

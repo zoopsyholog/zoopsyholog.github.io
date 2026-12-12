@@ -972,6 +972,7 @@ blockquote { margin: 0 0 20px; padding: 14px 18px; border-left: 4px solid var(--
 .author-box-role{margin:0 0 8px;color:var(--color-text);font-size:.95rem;}
 .author-box-links{margin:0;font-size:.92rem;}
 .author-box-links a{color:var(--color-accent-text);font-weight:600;}
+.author-box p{overflow:visible;}
 .post-content h2{margin-top:1.6em;}
 .post-content h3{margin-top:1.2em;}
 .post-content ul,.post-content ol{margin:0 0 1em 1.2em;}

@@ -6,9 +6,10 @@
              {% if postHasSimilar == false and hasSimilar.size < 6 and post != page and tag == thisTag %}
                  {% if hasSimilar.size == 0 %}
                  <h4 class="font-weight-bold">Читайте также</h4>
-                 <ul>
+                 <ul class="similar-posts-list">
                  {% endif %}
                  <li class="relatedPost similar-posts">
+                     <span class="similar-posts-icon" aria-hidden="true"><i class="fas fa-paw"></i></span>
                      <a href="{{ site.url }}{{ post.url }}">{{ post.title }}
                      {% if post.series %}
                          (Series: {{ post.series }})

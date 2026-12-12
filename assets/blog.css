@@ -673,10 +673,11 @@ nav.soc li { display: inline-block; margin: 0 8px; }
 .edit-link a:hover { background: #fde7c8; color: #a65f10; }
 
 /* Similar posts */
-.similar-posts { list-style: none; padding: 0; }
-.similar-posts li { margin-bottom: 10px; }
+.similar-posts-list { list-style: none; padding: 0; margin: 0; }
+.similar-posts { list-style: none; padding: 0; margin-bottom: 10px; display: flex; align-items: flex-start; gap: 10px; }
 .similar-posts a { color: var(--color-accent-text); text-decoration: none; font-weight: 600; }
 .similar-posts a:hover { color: #a65f10; text-decoration: underline; }
+.similar-posts-icon { color: #d89a52; font-size: .95rem; line-height: 1.6; flex-shrink: 0; margin-top: 2px; }
 
 /* Telegram block below content */
 .telegram-block-below {

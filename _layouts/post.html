@@ -6,7 +6,9 @@ layout: default
     <h1 class="blog-post-title" itemprop="headline">{% if page.header %}{{ page.header | escape }}{% else %}{{ page.title | escape }}{% endif %}</h1>
     <p class="blog-post-meta">
       <time datetime="{{ page.date | date_to_xmlschema }}" itemprop="datePublished">{{ page.date|date:"%d.%m.%Y" }}</time>
-      {% if page.last_modified_at %} · обновлено <time datetime="{{ page.last_modified_at | date_to_xmlschema }}" itemprop="dateModified">{{ page.last_modified_at | date:"%d.%m.%Y" }}</time>{% endif %}
+      {% assign pub_day = page.date | date: "%Y-%m-%d" %}
+      {% assign upd_day = page.last_modified_at | date: "%Y-%m-%d" %}
+      {% if page.last_modified_at and upd_day != pub_day %} · обновлено <time datetime="{{ page.last_modified_at | date_to_xmlschema }}" itemprop="dateModified">{{ page.last_modified_at | date:"%d.%m.%Y" }}</time>{% endif %}
       · {% assign words = content | number_of_words %}{% assign reading_time = words | divided_by: 200 %}{% if reading_time < 1 %}~1 минута{% else %}~{{ reading_time }} мин{% endif %} чтения
       · <span itemprop="author" itemscope itemtype="https://schema.org/Person"><a href="/about.html" itemprop="url"><span itemprop="name">{{ site.author }}</span></a></span>
     </p>

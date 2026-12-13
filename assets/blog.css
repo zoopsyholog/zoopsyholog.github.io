@@ -751,17 +751,6 @@ h1.blog-post-title { margin-top: 0; }
 .cta-chat-compact .cta-chat-buttons { justify-content: flex-start; }
 .cta-compact-line { margin: 0 0 12px; font-size: .98rem; color: #5a3e2b; }
 .cta-compact-line strong { color: var(--color-heading); }
-.cta-chat .cta-primary { padding: 15px 30px; font-size: 1.05rem; }
-.cta-chat .cta-secondary {
-  background: #fff;
-  color: #6b4a2f;
-  border-color: #e6d2bb;
-  box-shadow: none;
-  font-weight: 600;
-  padding: 13px 18px;
-}
-.cta-chat .cta-secondary:hover,
-.btn-chat-wa.cta-secondary:hover { background: #fff2e5; color: #4a3018; }
 .cta-chat-meta { margin: 14px 0 0; font-size: .92rem; color: #6b5a4c; font-weight: 600; }
 .cta-chat-proof { margin: 6px 0 0; font-size: .88rem; color: #7a6a5d; }
 .cta-chat-proof a { color: #7a4d14; font-weight: 600; }
@@ -803,7 +792,7 @@ h1.blog-post-title { margin-top: 0; }
 /* Sidebar CTA block */
 .sidebar-cta .sidebar-cta-buttons { display: flex; flex-direction: column; gap: 10px; margin-top: 14px; }
 .sidebar-cta .btn-block { width: 100%; }
-.sidebar-cta .cta-secondary { background: #fff; color: #6b4a2f; border-color: #e6d2bb; box-shadow: none; }
+
 .sidebar-cta-note { margin: 10px 0 0; font-size: .82rem; color: #8a7767; }
 
 /* ===== Hero на главной ===== */

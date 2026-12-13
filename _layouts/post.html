@@ -19,7 +19,14 @@ layout: default
     {% endif %}
 
     <div class="post-content" itemprop="articleBody">
+    {% assign chunks = content | split: '<h2' %}
+    {% if chunks.size > 4 and page.hide_mid_cta != true %}
+    {{ chunks[0] }}<h2{{ chunks[1] }}<h2{{ chunks[2] }}<h2{{ chunks[3] }}
+    {% include cta-chat.html compact=true %}
+    {% for chunk in chunks offset:4 %}<h2{{ chunk }}{% endfor %}
+    {% else %}
     {{ content }}
+    {% endif %}
     </div>
 
     <div class="author-box" aria-label="Об авторе">

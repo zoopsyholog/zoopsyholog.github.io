@@ -1,9 +1,21 @@
 <script>
-// Единый сбор целей: все клики по a[data-goal] -> Metrika reachGoal
+// Единый сбор целей Метрики (счётчик 114958434).
+// Идентификаторы целей: telegram, max, WhatsApp, phone — как на snowdance.ru/zoo.html.
 document.addEventListener('click', function (e) {
-	var el = e.target && e.target.closest ? e.target.closest('[data-goal]') : null;
-	if (el && typeof ym !== 'undefined') {
-		ym(114958434, 'reachGoal', el.getAttribute('data-goal'));
+	var el = e.target && e.target.closest ? e.target.closest('a[href], [data-goal]') : null;
+	if (!el) return;
+
+	var goal = el.getAttribute('data-goal');
+	if (!goal) {
+		var href = el.getAttribute('href') || '';
+		if (/t\.me\//.test(href)) goal = 'telegram';
+		else if (/wa\.me\//.test(href)) goal = 'WhatsApp';
+		else if (/max\.ru\//.test(href)) goal = 'max';
+		else if (/^tel:/.test(href)) goal = 'phone';
+	}
+
+	if (goal && typeof ym !== 'undefined') {
+		ym(114958434, 'reachGoal', goal);
 	}
 });
 </script>
